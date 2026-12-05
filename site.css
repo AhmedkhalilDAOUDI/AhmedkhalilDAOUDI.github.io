@@ -1,4 +1,4 @@
-:root { color-scheme: dark; --bg:#080808; --panel:#121110; --ink:#f1ece6; --muted:#aaa39c; --line:#34302d; --accent:#b96774; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); }
+:root { color-scheme: dark; --bg:#080808; --panel:#121110; --ink:#f1ece6; --muted:#aaa39c; --line:#34302d; --accent:#b96774; --name:#b03046; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; line-height:1.55; }
@@ -27,7 +27,7 @@
     .hero-top { display:flex; justify-content:space-between; align-items:start; gap:30px; position:relative; z-index:3; padding-top:44px; }
     .role-stack { font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(20px,2.3vw,32px); line-height:.98; text-transform:uppercase; letter-spacing:-.015em; }
     .role-stack span { display:block; }
-    .hero-name { position:absolute; z-index:1; top:44px; left:0; right:0; margin:0; color:var(--accent); background:var(--accent) url("assets/burgundy-texture.png") center/cover; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:brightness(2.8); font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(76px,14.5vw,210px); font-weight:900; line-height:.82; letter-spacing:-.055em; text-align:center; text-transform:uppercase; }
+    .hero-name { position:absolute; z-index:1; top:44px; left:0; right:0; margin:0; color:var(--name); font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(76px,14.5vw,210px); font-weight:900; line-height:.82; letter-spacing:-.055em; text-align:center; text-transform:uppercase; }
     .hero-name span { display:block; white-space:nowrap; }
     .hero-name span + span { margin-top:.04em; }
     .portrait { position:absolute; z-index:2; height:min(86%,670px); width:auto; max-width:none; right:16%; top:44px; object-fit:contain; -webkit-mask-image:linear-gradient(to bottom,#000 0 45%,transparent 78%); mask-image:linear-gradient(to bottom,#000 0 45%,transparent 78%); }
@@ -149,8 +149,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:25px 0 42px;b
         linear-gradient(to bottom right,#000 0 75%,transparent 94%);
     }
     .interest-lettering {
-      background:var(--accent) url("assets/burgundy-texture.png") center/cover;
-      background-clip:text; -webkit-text-fill-color:transparent; filter:brightness(2.8);
+      color:var(--name);
       font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(30px,14cqw,215px);
       font-weight:900; line-height:.86; letter-spacing:-.055em; text-transform:uppercase;
     }
