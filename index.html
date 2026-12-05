@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Ahmed Khalil Daoudi is an AI engineer in Casablanca who builds document question-answering systems that cite their sources. Projects include RAGIFY, The Council and NAGISEN.">
+  <meta name="description" content="Ahmed Khalil Daoudi builds AI and data projects in Casablanca. Explore Tiny GPT, RAGIFY, NAGISEN, and his background in applied mathematics and QHSE.">
   <link rel="canonical" href="https://daoudiahmedkhalil.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://daoudiahmedkhalil.com/">
   <meta property="og:title" content="Ahmed Khalil Daoudi">
-  <meta property="og:description" content="AI engineer in Casablanca. Retrieval systems that show their sources.">
+  <meta property="og:description" content="Finance, QHSE, data and AI. Personal website of Ahmed Khalil Daoudi, Casablanca.">
   <meta property="og:image" content="https://daoudiahmedkhalil.com/assets/khalil-cutout-v3.webp">
   <meta name="twitter:card" content="summary_large_image">
   <title>Ahmed Khalil Daoudi</title>
@@ -20,73 +20,65 @@
   <a class="skip" href="#work">Skip to work</a>
   <header class="masthead shell">
     <a class="brand" href="#top" aria-label="Ahmed Khalil Daoudi, home"><span class="brand-mark">AK</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main navigation"><a href="#about">Fields</a><a href="#work">Work</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="top" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-top">
-        <div class="role-stack"><span>AI Engineer</span><span>Data Engineer</span><span>Data Scientist</span><span>QHSE Engineer</span><span>Finance Major</span></div>
+        <div class="role-stack"><span>AI Engineering</span><span>Data Engineering</span><span>Data Science</span><span>QHSE</span><span>Finance</span></div>
       </div>
       <h1 id="hero-title" class="hero-name"><span>Ahmed</span><span>Khalil</span><span>Daoudi</span></h1>
       <img class="portrait" src="assets/khalil-cutout-v3.webp" width="1081" height="1455" alt="Ahmed Khalil Daoudi, turned partly away from the camera" fetchpriority="high">
       <div class="hero-bottom">
         <div>
           <p class="hero-place">Casablanca, Morocco</p>
-          <p class="hero-line">I build document question-answering systems that cite their sources, and the data pipelines underneath them.</p>
+          <p class="hero-line">From applied mathematics to AI. I build things I can test and explain.</p>
           <a class="hero-cta" href="#work">See the work</a>
         </div>
       </div>
     </section>
 
     <section class="intro" aria-label="Introduction">
-      <p class="intro-lead">I came to AI engineering through applied mathematics, a career in quality, health, safety and environment, and a master’s in data engineering. Each one taught me to ask the same question of a system: can it show why it is right?</p>
-      <p class="intro-aside">Away from the keyboard: literature, cinema, music, games and sport.</p>
+      <p class="intro-lead">I started in applied mathematics and finance, then studied QHSE and data engineering. These days I build projects that let me follow the evidence, from the source document to the answer a model gives.</p>
+    </section>
+
+    <section id="about" class="block" aria-labelledby="about-title">
+      <h2 id="about-title" class="block-title">Fields</h2>
+      <ol class="path">
+        <li><h3>Finance</h3><p>A bachelor’s in applied mathematics for social sciences, with a finance major and actuarial focus. It is where I learned to reason about risk and uncertainty.</p></li>
+        <li><h3>QHSE</h3><p>Graduate study and internships in quality, health, safety and environment. That’s where I learned why documenting the work matters as much as doing it.</p></li>
+        <li><h3>Data engineering</h3><p>Pipelines that ingest, transform, store and serve data, from API extraction to scheduled jobs. Python, SQL, PostgreSQL, Spark, Airflow, Docker.</p></li>
+        <li><h3>Data science</h3><p>Preparing features, comparing models and choosing metrics that fit the problem, including honest baselines.</p></li>
+        <li><h3>AI engineering</h3><p>Retrieval systems that cite their sources, and models trained from scratch to understand what happens underneath.</p></li>
+      </ol>
     </section>
 
     <section id="work" class="block" aria-labelledby="work-title">
       <h2 id="work-title" class="block-title">Work</h2>
-
-      <article class="project feature" aria-labelledby="ragify-title">
-        <header class="feature-head">
-          <h3 id="ragify-title" class="feature-name">RAGIFY</h3>
-          <p class="feature-status">Walkthrough online. Uploads and chat are switched off on the public deployment.</p>
-        </header>
-        <div class="feature-body">
-          <p class="feature-lead">Question answering over your own documents, with every answer linked to the passages it was written from.</p>
-          <p>It indexes PDF, Word, Markdown and text files, builds a Neo4j knowledge graph of the entities and relations they mention, and compares six retrieval strategies, from keyword search to GraphRAG.</p>
-          <dl class="evidence">
-            <div><dt>24 of 24</dt><dd>answerable questions where keyword search retrieved an expected page</dd></div>
-            <div><dt>8 of 8</dt><dd>unsupported questions correctly refused by every method tested</dd></div>
-            <div><dt>3</dt><dd>retrieval methods compared in this evaluation: keyword, dense and hybrid</dd></div>
-          </dl>
-          <p class="evidence-note">Exploratory evaluation set. A page match does not verify that the answer is correct.</p>
-          <p class="links">
-            <a href="https://daoudiahmedkhalil.com/RAGIFY/">Open the walkthrough <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/AhmedkhalilDAOUDI/RAGIFY">Repository <span aria-hidden="true">↗</span></a>
-          </p>
-        </div>
-      </article>
-
-      <ol class="index" aria-label="Other projects">
-        <li class="project row">
-          <h3 class="row-name">The Council</h3>
-          <p class="row-text">A local workspace for multi-model debates, shared evidence and saved conversations.</p>
-          <p class="row-meta">Local MVP</p>
-          <a class="row-link" href="https://github.com/AhmedkhalilDAOUDI/The.Council">Repository <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="project row">
-          <h3 class="row-name">NAGISEN</h3>
-          <p class="row-text">A personal iPhone app for food logging and training.</p>
-          <p class="row-meta">In development</p>
-          <a class="row-link" href="https://github.com/AhmedkhalilDAOUDI/NAGISEN">Repository <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="project row">
-          <h3 class="row-name">Hermes</h3>
-          <p class="row-text">A personal multi-agent assistant.</p>
-          <p class="row-meta">Private, no public code</p>
-        </li>
-      </ol>
+      <div class="projects">
+        <article class="project" aria-labelledby="tinygpt-title">
+          <h3 id="tinygpt-title" class="project-name">Tiny GPT</h3>
+          <p class="project-what">A decoder-only Transformer trained from random weights on a single RTX 3080, with a local text-completion playground.</p>
+          <p class="project-fact"><strong>1.80</strong> bits per byte on held-out text, against 2.48 for the best simple baseline.</p>
+          <p class="project-note">Toy dataset of fictional logs, so this shows learning within one distribution, not general language ability. Runs locally.</p>
+          <a class="project-link" href="https://github.com/AhmedkhalilDAOUDI/Tiny-GPT">Repository <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project" aria-labelledby="ragify-title">
+          <h3 id="ragify-title" class="project-name">RAGIFY</h3>
+          <p class="project-what">A prototype for answering questions about documents with citations. It compares retrieval methods and can use a Neo4j knowledge graph.</p>
+          <p class="project-fact"><strong>8 of 8</strong> unsupported questions correctly refused in its evaluation.</p>
+          <p class="project-note">Small exploratory evaluation set. The public walkthrough has uploads and chat switched off.</p>
+          <span class="project-links"><a class="project-link" href="https://daoudiahmedkhalil.com/RAGIFY/">Walkthrough <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/AhmedkhalilDAOUDI/RAGIFY">Repository <span aria-hidden="true">↗</span></a></span>
+        </article>
+        <article class="project" aria-labelledby="nagisen-title">
+          <h3 id="nagisen-title" class="project-name">NAGISEN</h3>
+          <p class="project-what">A personal health and fitness companion for iPhone that brings nutrition, workouts, body metrics and daily habits into one quiet place.</p>
+          <p class="project-fact"><strong>Progress in stillness.</strong> Designed around Japanese minimalism: no crowded dashboards.</p>
+          <p class="project-note">In development.</p>
+          <a class="project-link" href="https://github.com/AhmedkhalilDAOUDI/NAGISEN">Repository <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
     <section id="background" class="block" aria-labelledby="background-title">
@@ -94,10 +86,10 @@
       <div class="background">
         <div>
           <h3 class="list-title">Experience</h3>
-          <ol class="timeline">
-            <li><span class="when">2024–2026</span><span class="what">Head of QHSE Department</span><span class="where">CANALTEX</span></li>
-            <li><span class="when">2023</span><span class="what">Personal Training Coach</span></li>
-          </ol>
+          <ul class="timeline">
+            <li><span class="what">QHSE internships</span><span class="where">Industry placements</span></li>
+
+          </ul>
         </div>
         <div>
           <h3 class="list-title">Education</h3>
@@ -107,6 +99,20 @@
             <li><span class="what">Bachelor’s in Applied Mathematics for Social Sciences</span><span class="where">Finance and actuarial focus</span></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <section id="beyond" class="block beyond" aria-labelledby="beyond-title">
+      <h2 id="beyond-title" class="block-title">Beyond work</h2>
+      <div class="beyond-body">
+        <dl class="interests">
+          <div><dt>Books</dt><dd>Dostoevsky, Tolstoy, Dazai, Marcus Aurelius</dd></div>
+          <div><dt>Cinema</dt><dd>Parasite, Decision to Leave, I Origins</dd></div>
+          <div><dt>Music</dt><dd>I play oud and electric guitar. Jazz, metal, classical.</dd></div>
+          <div><dt>Games</dt><dd>Elden Ring, Sekiro, The Witcher 3</dd></div>
+          <div><dt>Sport</dt><dd>Strength training and HYROX.</dd></div>
+        </dl>
+        <img class="beyond-portrait" src="assets/portraits/music-oud.webp" width="574" height="1000" alt="Ahmed seated, playing the oud" loading="lazy">
       </div>
     </section>
 
