@@ -19,11 +19,9 @@ a:focus-visible { outline:2px solid var(--rose); outline-offset:5px; }
 .skip:focus { top:16px; }
 
 .masthead { display:flex; justify-content:flex-start; align-items:center; gap:clamp(10px,3vw,40px); min-height:82px; border-bottom:1px solid var(--line); position:relative; z-index:5; }
-.brand-mark { display:grid; place-items:center; width:34px; height:34px; border:1px solid #716a62; border-radius:50%; font-family:Georgia,serif; font-size:13px; font-style:italic; }
 nav { display:flex; gap:clamp(14px,3vw,36px); font-size:15px; }
 nav a { display:inline-flex; align-items:center; min-height:44px; color:var(--ash); transition:color .2s; }
 nav a:hover { color:var(--ink); }
-.masthead .brand { flex:none; }
 .masthead .social-links { gap:3px; }
 .masthead .social-links a { display:grid; place-items:center; width:44px; }
 .social-links svg { display:block; width:19px; height:19px; }
@@ -112,7 +110,7 @@ footer { padding:25px 0 42px; border-top:1px solid var(--line); color:var(--ash)
   .projects { grid-template-columns:1fr; gap:56px; }
 }
 @media (max-width:600px) {
-  .masthead{min-height:70px} .brand-mark{width:30px;height:30px} nav{gap:16px;font-size:14px}
+  .masthead{min-height:70px} nav{gap:16px;font-size:14px}
   .hero{min-height:700px} .hero-top{padding-top:25px} .role-stack{display:grid;grid-template-columns:repeat(2,max-content);gap:5px 17px;font-size:15px;line-height:1}
   .hero-name{top:115px;left:0;right:0;font-size:clamp(66px,19vw,82px);text-align:left}
   .portrait{top:318px;height:430px;right:-15%;-webkit-mask-image:linear-gradient(to bottom,#000 0 35%,transparent 65%);mask-image:linear-gradient(to bottom,#000 0 35%,transparent 65%)}

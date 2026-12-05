@@ -64,10 +64,11 @@ test('local links, anchor targets and image references resolve', () => {
   }
 });
 
-test('header shows labeled social logos between AK and Work, without Fields or Contact', () => {
+test('header shows labeled social logos before Work, without AK, Fields or Contact', () => {
   const header = html.match(/<header.*?<\/header>/s)[0];
   const socials = header.match(/<nav class="social-links".*?<\/nav>/s)[0];
-  assert.ok(header.indexOf('>AK<') < header.indexOf(socials));
+  assert.doesNotMatch(html, /class="brand-mark"|>AK</);
+  assert.doesNotMatch(read('personal.html'), /class="brand-mark"|>AK</);
   assert.ok(header.indexOf(socials) < header.indexOf('>Work<'));
   for (const name of ['LinkedIn', 'GitHub', 'Instagram']) assert.ok(socials.includes(`aria-label="${name}"`));
   assert.equal((socials.match(/<svg /g) ?? []).length, 3);
