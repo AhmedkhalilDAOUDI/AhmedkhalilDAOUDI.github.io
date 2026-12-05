@@ -1,0 +1,141 @@
+/* Public homepage. */
+:root {
+  color-scheme: dark;
+  --bg:#080808; --ink:#efe6dc; --ash:#a39890; --dim:#8f8881; --line:#2c2426;
+  --name:#b03046;   /* solid fill for the hero name: the old texture's average after its brightness filter */
+  --rose:#d6707f;   /* links and focus; 6:1 on --bg */
+  --display:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Narrow",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Helvetica Neue",Arial,Helvetica,sans-serif;
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; line-height:1.55; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible { outline:2px solid var(--rose); outline-offset:5px; }
+.shell { width:min(1360px,calc(100% - 72px)); margin-inline:auto; }
+.skip { position:absolute; left:16px; top:-60px; z-index:10; padding:10px 14px; background:var(--ink); color:var(--bg); }
+.skip:focus { top:16px; }
+
+.masthead { display:flex; justify-content:space-between; align-items:center; min-height:82px; border-bottom:1px solid var(--line); position:relative; z-index:5; }
+.brand-mark { display:grid; place-items:center; width:34px; height:34px; border:1px solid #716a62; border-radius:50%; font-family:Georgia,serif; font-size:13px; font-style:italic; }
+nav { display:flex; gap:clamp(14px,3vw,36px); font-size:15px; }
+nav a { display:inline-flex; align-items:center; min-height:44px; color:var(--ash); transition:color .2s; }
+nav a:hover { color:var(--ink); }
+
+/* ---- Hero: portrait, name behind it and the fade are kept exactly as before. ---- */
+section { scroll-margin-top:25px; }
+.hero { min-height:720px; position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+.hero::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 68% 70%,#2b1119 0,transparent 50%); }
+.hero-top { display:flex; justify-content:space-between; align-items:start; gap:30px; position:relative; z-index:3; padding-top:44px; }
+.role-stack { font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(20px,2.3vw,32px); line-height:.98; text-transform:uppercase; letter-spacing:-.015em; }
+.role-stack span { display:block; }
+.hero-name { position:absolute; z-index:1; top:44px; left:0; right:0; margin:0; color:var(--name); font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(76px,14.5vw,210px); font-weight:900; line-height:.82; letter-spacing:-.055em; text-align:center; text-transform:uppercase; }
+.hero-name span { display:block; white-space:nowrap; }
+.hero-name span + span { margin-top:.04em; }
+.portrait { position:absolute; z-index:2; height:min(86%,670px); width:auto; max-width:none; right:16%; top:44px; object-fit:contain; -webkit-mask-image:linear-gradient(to bottom,#000 0 45%,transparent 78%); mask-image:linear-gradient(to bottom,#000 0 45%,transparent 78%); }
+.hero-bottom { position:absolute; z-index:3; left:0; right:0; bottom:39px; display:flex; justify-content:space-between; align-items:end; gap:20px; }
+.hero-place { margin:0; color:var(--rose); font-size:14px; }
+.hero-line { max-width:360px; margin:8px 0 22px; font-family:var(--serif); font-size:18px; line-height:1.45; }
+.hero-cta { display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border:1px solid var(--ink); border-radius:999px; font-size:15px; transition:background .2s,color .2s; }
+.hero-cta:hover { background:var(--ink); color:var(--bg); }
+
+/* The one orchestrated moment: the name rises line by line, then the portrait steps in front of it. */
+@media (prefers-reduced-motion:no-preference) {
+  .hero-name span { animation:rise .9s cubic-bezier(.2,.7,.1,1) both; }
+  .hero-name span:nth-child(2) { animation-delay:.08s; }
+  .hero-name span:nth-child(3) { animation-delay:.16s; }
+  .portrait { animation:appear 1.1s .45s ease-out both; }
+  .hero-top, .hero-bottom { animation:appear .8s .9s ease-out both; }
+}
+@keyframes rise { from { opacity:.15; transform:translateY(.35em); } }  /* never fully transparent, so the name still counts as the first paint */
+@keyframes appear { from { opacity:0; } }
+
+/* One scroll moment, where supported: project names brighten from ash to bone as they reach reading height. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .project-name, .path h3 { animation:brighten linear both; animation-timeline:view(); animation-range:entry 10% cover 40%; }
+  }
+}
+@keyframes brighten { from { color:var(--ash); transform:translateX(-.06em); } }
+
+/* ---- Intro ---- */
+.intro { display:grid; grid-template-columns:repeat(12,1fr); gap:24px; padding:clamp(80px,12vw,150px) 0; border-bottom:1px solid var(--line); }
+.intro-lead { grid-column:3 / span 9; margin:0; max-width:30em; font-family:var(--serif); font-size:clamp(23px,2.8vw,38px); line-height:1.35; }
+
+/* ---- Blocks ---- */
+.block { display:grid; grid-template-columns:repeat(12,1fr); column-gap:24px; padding:clamp(70px,9vw,120px) 0; border-bottom:1px solid var(--line); }
+.block > * { grid-column:3 / -1; }
+.block > .block-title { grid-column:1 / span 2; grid-row:1 / span 20; align-self:start; position:sticky; top:28px; margin:0; font-family:var(--display); font-size:clamp(28px,2.6vw,40px); font-weight:400; line-height:1; text-transform:uppercase; color:var(--ash); }
+
+/* Fields: the path, read left to right in the same type as the hero role stack. */
+.path { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; }
+.path li { padding-top:16px; border-top:1px solid var(--line); }
+.path h3 { overflow-wrap:anywhere; margin:0 0 12px; font-family:var(--display); font-weight:400; font-size:clamp(24px,2.3vw,34px); line-height:1; text-transform:uppercase; transition:color .25s; }
+.path li:hover h3 { color:var(--name); }
+.path p { margin:0; color:var(--ash); font-size:15px; }
+
+/* Work: three projects, equal weight. */
+.projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.project { display:flex; flex-direction:column; padding-top:18px; border-top:2px solid var(--name); }
+.project-name { margin:0 0 18px; font-family:var(--display); font-weight:400; font-size:clamp(36px,4.7vw,76px); line-height:.9; letter-spacing:-.025em; text-transform:uppercase; }
+.project-what { margin:0 0 18px; font-family:var(--serif); font-size:clamp(18px,1.5vw,21px); line-height:1.45; }
+.project-fact { margin:0 0 10px; color:var(--ash); font-size:15px; }
+.project-fact strong { color:var(--ink); font-weight:600; }
+.project-note { margin:0 0 18px; color:var(--dim); font-size:13px; }
+.project-links { display:flex; flex-wrap:wrap; gap:0 24px; margin-top:auto; }
+.project > .project-link { margin-top:auto; align-self:start; }
+.project-link { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); font-size:15px; border-bottom:1px solid var(--rose); transition:color .2s; }
+.project-link:hover { color:var(--rose); }
+
+/* Beyond work: public teaser only. */
+.beyond-body { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:40px; align-items:center; }
+.interests { margin:0; }
+.interests div { display:grid; grid-template-columns:7em 1fr; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.interests dt { color:var(--rose); font-size:14px; padding-top:4px; }
+.interests dd { margin:0; font-family:var(--serif); font-size:clamp(19px,1.7vw,23px); line-height:1.35; }
+.beyond-portrait { width:100%; max-width:380px; height:auto; justify-self:center; -webkit-mask-image:linear-gradient(to bottom,#000 0 55%,transparent 92%); mask-image:linear-gradient(to bottom,#000 0 55%,transparent 92%); }
+
+/* Background */
+.background { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.list-title { margin:0 0 6px; color:var(--ash); font-size:14px; font-weight:400; }
+.timeline { list-style:none; margin:0; padding:0; }
+.timeline li { display:grid; grid-template-columns:6.5em 1fr; column-gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }
+.timeline .what { grid-column:2; font-family:var(--serif); font-size:clamp(19px,1.7vw,23px); line-height:1.3; }
+.timeline .where { grid-column:2; color:var(--ash); font-size:14px; margin-top:4px; }
+.timeline .when { grid-column:1; grid-row:1 / span 2; color:var(--rose); font-size:14px; padding-top:4px; font-variant-numeric:tabular-nums; }
+ul.timeline li { grid-template-columns:1fr; }
+ul.timeline .what, ul.timeline .where { grid-column:1; }
+
+/* Contact */
+.contact { border-bottom:0; }
+.contact-text { margin:0 0 30px; font-family:var(--serif); font-size:clamp(23px,2.8vw,38px); line-height:1.3; max-width:22em; }
+.contact-links { list-style:none; display:flex; flex-wrap:wrap; gap:8px 40px; margin:0; padding:0; }
+.contact-links a { display:inline-flex; align-items:center; min-height:48px; font-family:var(--display); font-size:clamp(30px,3.4vw,48px); text-transform:uppercase; letter-spacing:-.01em; border-bottom-width:2px; }
+
+footer { padding:25px 0 42px; border-top:1px solid var(--line); color:var(--ash); font-size:13px; }
+
+/* ---- Hero responsive rules, unchanged ---- */
+@media (min-width:901px) and (max-height:950px) { .hero{min-height:650px} .hero-name{font-size:clamp(76px,12vw,170px)} .portrait{height:560px} }
+@media (max-width:900px) {
+  .shell{width:min(100% - 36px,700px)} .hero{min-height:650px} .hero-name{font-size:clamp(58px,14.5vw,110px)} .portrait{height:60%;right:5%}
+  .intro, .block { display:block; }
+  .block > .block-title { position:static; margin-bottom:32px; }
+  .path { grid-template-columns:1fr 1fr; row-gap:32px; }
+  .projects { grid-template-columns:1fr; gap:56px; }
+  .beyond-body { grid-template-columns:1fr; }
+}
+@media (max-width:600px) {
+  .masthead{min-height:70px} .brand-mark{width:30px;height:30px} nav{gap:16px;font-size:14px}
+  .hero{min-height:700px} .hero-top{padding-top:25px} .role-stack{display:grid;grid-template-columns:repeat(2,max-content);gap:5px 17px;font-size:15px;line-height:1}
+  .hero-name{top:115px;left:0;right:0;font-size:clamp(66px,19vw,82px);text-align:left}
+  .portrait{top:318px;height:430px;right:-15%;-webkit-mask-image:linear-gradient(to bottom,#000 0 35%,transparent 65%);mask-image:linear-gradient(to bottom,#000 0 35%,transparent 65%)}
+  .hero-bottom{bottom:25px} .hero-line{max-width:250px;font-size:15px}
+  .path { grid-template-columns:1fr; }
+  .background { grid-template-columns:1fr; }
+  .interests div { grid-template-columns:5.5em 1fr; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+@media (max-width:360px) { nav{gap:10px;font-size:13px} .hero-name{font-size:clamp(54px,18vw,66px)} }
