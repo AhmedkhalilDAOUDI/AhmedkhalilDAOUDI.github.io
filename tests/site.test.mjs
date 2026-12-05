@@ -77,6 +77,6 @@ test('header shows labeled social logos before Work, without AK, Fields or Conta
 });
 
 test('the résumé placeholder is present without a fake download link', () => {
-  assert.match(html, /<span class="resume-placeholder">Résumé coming soon<\/span>/);
+  assert.match(html, /<span class="resume-placeholder">Résumé<\/span>/);
   assert.doesNotMatch(html, /href="[^"]*(?:resume|résumé)\.pdf/i);
 });
