@@ -21,7 +21,7 @@ test('name is a solid colour, no texture anywhere', () => {
 
 test('selected content stays within the approved brief', () => {
   assert.equal((html.match(/class="project"/g) ?? []).length, 3);
-  for (const title of ['Tiny GPT', 'RAGIFY', 'NAGISEN', 'QHSE internships', 'Beyond work']) assert.ok(html.includes(title));
+  for (const title of ['Tiny GPT', 'RAGIFY', 'NAGISEN', 'Education']) assert.ok(html.includes(title));
   for (const removed of ['XRAG', 'The Council', 'Hermes', 'TRIA GROUP', 'UFC predictor', 'Spotify pipeline', 'Fraud detection', 'calisthenics', 'mailto:']) assert.ok(!html.includes(removed));
 });
 
@@ -30,15 +30,24 @@ test('homepage is ungated and does not point to the personal page', () => {
   assert.ok(!html.includes('personal.html'));
 });
 
-test('the public checkout does not serve the private pages or gate', () => {
-  for (const file of ['personal.html', 'birthday.html', 'birthday.js', 'birthday-ascii.js']) {
-    assert.ok(!existsSync(new URL(`../${file}`, import.meta.url)), file);
-  }
+test('Education directly follows the shortened intro; no Background block remains', () => {
+  assert.match(html, /then studied QHSE and data engineering\.<\/p>\s*<div class="education" id="education">/);
+  assert.doesNotMatch(html, /These days I build projects|id="background"|>Experience<|id="beyond"/);
+  for (const name of ['EHTP', 'INSA / UPHF', 'Finance and actuarial focus']) assert.ok(html.includes(name));
 });
 
-test('the homepage does not claim unverified employment', () => {
-  assert.match(html, /QHSE internships/);
-  assert.doesNotMatch(html, /Head of QHSE|CANALTEX|Two years leading|Personal Training Coach/i);
+test('the original Personal page is unlinked, unindexed and covered by the birthday screen', () => {
+  const personal = read('personal.html');
+  const birthday = read('birthday.html');
+  const gate = read('birthday.js');
+  assert.match(personal, /class="birthday-locked"/);
+  for (const page of [personal, birthday]) {
+    assert.match(page, /name="robots" content="noindex, nofollow"/);
+    assert.match(page, /src="birthday\.js"/);
+  }
+  assert.match(gate, /location\.replace\('\/birthday\.html'\)/);
+  assert.match(gate, /PBKDF2/);
+  assert.match(gate, /location\.replace\('\/personal\.html'\)/);
 });
 
 test('local links, anchor targets and image references resolve', () => {
