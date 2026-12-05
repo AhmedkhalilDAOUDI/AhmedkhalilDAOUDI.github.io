@@ -32,6 +32,10 @@ test('homepage is ungated and does not point to the personal page', () => {
 
 test('Education directly follows the shortened intro; no Background block remains', () => {
   assert.match(html, /then studied QHSE and data engineering\.<\/p>\s*<div class="education" id="education">/);
+  assert.ok(html.indexOf('id="education"') < html.indexOf('id="about"'));
+  assert.match(css, /\.intro \{[^}]*text-align:center/);
+  assert.match(css, /\.timeline \{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media \(max-width:600px\) \{ \.timeline\{grid-template-columns:1fr/);
   assert.doesNotMatch(html, /These days I build projects|id="background"|>Experience<|id="beyond"/);
   for (const name of ['EHTP', 'INSA / UPHF', 'Finance and actuarial focus']) assert.ok(html.includes(name));
 });
