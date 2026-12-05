@@ -63,3 +63,14 @@ test('local links, anchor targets and image references resolve', () => {
     }
   }
 });
+
+test('header shows labeled social logos between AK and Fields, without a Contact block', () => {
+  const header = html.match(/<header.*?<\/header>/s)[0];
+  const socials = header.match(/<nav class="social-links".*?<\/nav>/s)[0];
+  assert.ok(header.indexOf('>AK<') < header.indexOf(socials));
+  assert.ok(header.indexOf(socials) < header.indexOf('>Fields<'));
+  for (const name of ['LinkedIn', 'GitHub', 'Instagram']) assert.ok(socials.includes(`aria-label="${name}"`));
+  assert.equal((socials.match(/<svg /g) ?? []).length, 3);
+  assert.ok(!html.includes('id="contact"'));
+  assert.ok(!read('personal.html').includes('./#contact'));
+});
