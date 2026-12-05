@@ -32,7 +32,7 @@ test('homepage is ungated and does not point to the personal page', () => {
 
 test('Education directly follows the shortened intro; no Background block remains', () => {
   assert.match(html, /then studied QHSE and data engineering\.<\/p>\s*<div class="education" id="education">/);
-  assert.ok(html.indexOf('id="education"') < html.indexOf('id="about"'));
+  assert.ok(html.indexOf('id="education"') < html.indexOf('id="work"'));
   assert.match(css, /\.intro \{[^}]*text-align:center/);
   assert.match(css, /\.timeline \{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media \(max-width:600px\) \{ \.timeline\{grid-template-columns:1fr/);
@@ -64,13 +64,13 @@ test('local links, anchor targets and image references resolve', () => {
   }
 });
 
-test('header shows labeled social logos between AK and Fields, without a Contact block', () => {
+test('header shows labeled social logos between AK and Work, without Fields or Contact', () => {
   const header = html.match(/<header.*?<\/header>/s)[0];
   const socials = header.match(/<nav class="social-links".*?<\/nav>/s)[0];
   assert.ok(header.indexOf('>AK<') < header.indexOf(socials));
-  assert.ok(header.indexOf(socials) < header.indexOf('>Fields<'));
+  assert.ok(header.indexOf(socials) < header.indexOf('>Work<'));
   for (const name of ['LinkedIn', 'GitHub', 'Instagram']) assert.ok(socials.includes(`aria-label="${name}"`));
   assert.equal((socials.match(/<svg /g) ?? []).length, 3);
-  assert.ok(!html.includes('id="contact"'));
+  assert.doesNotMatch(html, /id="(?:about|contact)"|href="#(?:about|contact)"|>Fields<|>Contact</);
   assert.ok(!read('personal.html').includes('./#contact'));
 });
