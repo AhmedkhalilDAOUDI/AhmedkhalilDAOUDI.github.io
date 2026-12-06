@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2e">
+  <meta name="description" content="RAGIFY answers questions about your documents and shows the passages each answer is based on." data-i18n-attr="content:meta.description">
+  <title>RAGIFY</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./variant.mjs"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="RAGIFY home"><svg class="brand-mark" data-logo viewBox="0 0 24 24" aria-hidden="true"></svg>RAGIFY</a>
+    <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.main">
+      <a href="#how" data-story-start data-i18n="nav.how">How it works</a>
+      <a href="#modes" data-i18n="nav.modes">Retrieval modes</a>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang" data-lang-switch><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div>
+      <a class="nav-cta" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a>
+    </nav>
+  </header>
+  <main>
+    <section class="landing" aria-labelledby="hero-title">
+      <div class="landing-copy">
+        <p class="overline" data-i18n="zoom.kicker">FROM CORPUS TO CITATION</p>
+        <h1 id="hero-title" data-i18n="hero.title">Ask your documents. Check every answer against its source.</h1>
+        <p class="lede" data-i18n="hero.lede">RAGIFY indexes your PDFs, Word files and notes, answers questions about them, and links each sentence of the answer to the passage it came from.</p>
+        <div class="actions"><a class="button primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a><a class="button secondary" href="#how" data-story-start data-i18n="hero.how">See how it works</a><button class="button secondary" type="button" data-present data-i18n="hero.present">Present</button></div>
+      </div>
+      <div class="landing-visual" aria-hidden="true">
+        <div class="orbit orbit-one"><span>01</span></div><div class="orbit orbit-two"><span>02</span></div><div class="orbit orbit-three"><span>03</span></div>
+        <div class="visual-core"><small data-i18n="zoom.source">SOURCE PASSAGE</small><strong>[1]</strong><i></i><i></i><i></i></div>
+        <span class="visual-label label-corpus" data-i18n="zoom.corpus">CORPUS</span><span class="visual-label label-sentence" data-i18n="zoom.sentence">SENTENCE</span>
+      </div>
+    </section>
+
+    <section class="story-intro"><p class="overline" data-i18n="zoom.chapter">01 / THE EVIDENCE PATH</p><h2 data-i18n="zoom.intro">Move closer to the source. Then follow it back to the answer.</h2></section>
+    <section class="hero" id="how" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+      <div class="hero-pin">
+        <div class="story">
+          <div class="steps" role="group" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+            <div class="phase"><p data-i18n="story.phase1">Indexing your documents</p><div class="step-row">
+              <button type="button" data-step="1" data-i18n-attr="aria-label:story.s1.title">1</button><button type="button" data-step="2" data-i18n-attr="aria-label:story.s2.title">2</button><button type="button" data-step="3" data-i18n-attr="aria-label:story.s3.title">3</button><button type="button" data-step="4" data-i18n-attr="aria-label:story.s4.title">4</button><button type="button" data-step="5" data-i18n-attr="aria-label:story.s5.title">5</button>
+            </div></div>
+            <div class="phase"><p data-i18n="story.phase2">Answering a question</p><div class="step-row">
+              <button type="button" data-step="6" data-i18n-attr="aria-label:story.s6.title">6</button><button type="button" data-step="7" data-i18n-attr="aria-label:story.s7.title">7</button><button type="button" data-step="8" data-i18n-attr="aria-label:story.s8.title">8</button><button type="button" data-step="9" data-i18n-attr="aria-label:story.s9.title">9</button><button type="button" data-step="10" data-i18n-attr="aria-label:story.s10.title">10</button>
+            </div></div>
+          </div>
+          <div class="story-body">
+            <div class="captions" aria-live="polite">
+              <article data-step="0"><p class="overline" data-i18n="story.label">How an answer is built</p><h2 data-i18n="zoom.start">One question. An exact source.</h2><p data-i18n="story.s0.text">Follow one question from three documents to a cited answer. Scroll, or pick a step.</p></article>
+              <article data-step="1"><p class="overline">01 / 10</p><h2 data-i18n="story.s1.title">Upload</h2><p data-i18n="story.s1.text"></p></article>
+              <article data-step="2"><p class="overline">02 / 10</p><h2 data-i18n="story.s2.title">Split</h2><p data-i18n="story.s2.text"></p></article>
+              <article data-step="3"><p class="overline">03 / 10</p><h2 data-i18n="story.s3.title">Embed</h2><p data-i18n="story.s3.text"></p></article>
+              <article data-step="4"><p class="overline">04 / 10</p><h2 data-i18n="story.s4.title">Index</h2><p data-i18n="story.s4.text"></p></article>
+              <article data-step="5"><p class="overline">05 / 10</p><h2 data-i18n="story.s5.title">Link</h2><p data-i18n="story.s5.text"></p></article>
+              <article data-step="6"><p class="overline">06 / 10</p><h2 data-i18n="story.s6.title">Ask</h2><p data-i18n="story.s6.text"></p></article>
+              <article data-step="7"><p class="overline">07 / 10</p><h2 data-i18n="story.s7.title">Search</h2><p data-i18n="story.s7.text"></p></article>
+              <article data-step="8"><p class="overline">08 / 10</p><h2 data-i18n="story.s8.title">Expand</h2><p data-i18n="story.s8.text"></p></article>
+              <article data-step="9"><p class="overline">09 / 10</p><h2 data-i18n="story.s9.title">Rerank</h2><p data-i18n="story.s9.text"></p></article>
+              <article data-step="10"><p class="overline">10 / 10</p><h2 data-i18n="story.s10.title">Answer</h2><p data-i18n="story.s10.text"></p></article>
+            </div>
+            <div class="hero-art"><div id="story-stage" class="zoom-stage" role="img" aria-label="A worked example: three documents are split into passages, embedded, indexed and linked into a graph; a question retrieves, expands and reranks passages, and the answer cites three of them" data-i18n-attr="aria-label:story.art"></div></div>
+          </div>
+          <div class="present-bar"><span data-present-count></span><button type="button" data-present-prev aria-label="Previous step" data-i18n-attr="aria-label:present.prev">←</button><button type="button" data-present-next aria-label="Next step" data-i18n-attr="aria-label:present.next">→</button><button type="button" data-present-exit aria-label="Exit presentation" data-i18n-attr="aria-label:present.exit">×</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes" class="modes-section"><div class="section-head"><p class="overline" data-i18n="zoom.chapter2">02 / CHOOSE A ROUTE</p><h2 data-i18n="modes.title">Six retrieval modes</h2><p data-i18n="modes.lede"></p></div><div class="mode-grid">
+      <article><span>01</span><h3>GraphRAG</h3><p data-i18n="modes.graphrag"></p></article>
+      <article><span>02</span><h3 data-i18n="modes.hybrid_rerank.name"></h3><p data-i18n="modes.hybrid_rerank"></p></article>
+      <article><span>03</span><h3 data-i18n="modes.hybrid.name"></h3><p data-i18n="modes.hybrid"></p></article>
+      <article><span>04</span><h3 data-i18n="modes.dense.name"></h3><p data-i18n="modes.dense"></p></article>
+      <article><span>05</span><h3 data-i18n="modes.sparse.name"></h3><p data-i18n="modes.sparse"></p></article>
+      <article><span>06</span><h3 data-i18n="modes.llm.name"></h3><p data-i18n="modes.llm"></p></article>
+    </div></section>
+    <section class="closing"><p class="overline" data-i18n="zoom.chapter3">03 / YOUR DOCUMENTS</p><h2 data-i18n="cta.title">Start with your own documents.</h2><a class="button primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a></section>
+  </main>
+  <footer><a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="RAGIFY home"><svg class="brand-mark" data-logo viewBox="0 0 24 24" aria-hidden="true"></svg>RAGIFY</a><span data-i18n="footer.program">Executive Master in Data Engineering, EHTP, 2025–2026</span><a href="#top" data-i18n="zoom.back">Back to top ↑</a></footer>
+</body>
+</html>
