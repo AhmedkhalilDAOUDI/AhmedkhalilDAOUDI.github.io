@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe5">
+  <meta name="description" content="RAGIFY answers questions about your documents and shows the passages each answer is based on." data-i18n-attr="content:meta.description">
+  <title>RAGIFY — The document shelf</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./variant.mjs"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="top-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.main">
+      <a href="#how" data-story-start data-i18n="nav.how">How it works</a>
+      <a class="brand" href="#top" aria-label="RAGIFY home" data-i18n-attr="aria-label:nav.home"><svg class="brand-mark" data-logo viewBox="0 0 24 24" aria-hidden="true"></svg><span>RAGIFY</span></a>
+      <div class="nav-right"><a href="#modes" data-i18n="nav.modes">Retrieval modes</a><div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang" data-lang-switch><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div></div>
+    </nav>
+  </header>
+  <main>
+    <section class="catalogue" aria-labelledby="hero-title">
+      <div class="hero-intro">
+        <p class="eyebrow" data-i18n="shelf.edition">THE DOCUMENT COLLECTION · 01</p>
+        <h1 id="hero-title" data-i18n="hero.title">Ask your documents. Check every answer against its source.</h1>
+        <p class="lede" data-i18n="hero.lede">RAGIFY indexes your PDFs, Word files and notes, answers questions about them, and links each sentence of the answer to the passage it came from.</p>
+      </div>
+      <div class="catalogue-controls">
+        <div class="filters" role="group" aria-label="Filter documents" data-i18n-attr="aria-label:shelf.filterLabel"><button type="button" data-filter="all" data-i18n="shelf.all">All documents</button><button type="button" data-filter="PDF">PDF</button><button type="button" data-filter="DOCX">DOCX</button><button type="button" data-filter="MD">MD</button><button type="button" data-filter="TXT">TXT</button></div>
+        <p class="collection-count" data-i18n="shelf.collection">A library of sources, one passage at a time.</p>
+      </div>
+      <div class="shelf-stage">
+        <div class="spine-row" role="group" aria-label="Document shelf" data-i18n-attr="aria-label:shelf.shelfLabel">
+            <button class="spine terracotta" type="button" data-document="0" aria-label="Q3 operations report"><span class="spine-type">PDF</span><span class="spine-title" data-i18n="cover.1">Q3 operations report</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine umber" type="button" data-document="1" aria-label="Supplier contract"><span class="spine-type">DOCX</span><span class="spine-title" data-i18n="cover.2">Supplier contract</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine sage" type="button" data-document="2" aria-label="Team handbook"><span class="spine-type">MD</span><span class="spine-title" data-i18n="cover.3">Team handbook</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine blue" type="button" data-document="3" aria-label="Board minutes, March"><span class="spine-type">PDF</span><span class="spine-title" data-i18n="cover.4">Board minutes, March</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine sand" type="button" data-document="4" aria-label="Field notes"><span class="spine-type">TXT</span><span class="spine-title" data-i18n="cover.5">Field notes</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine deep" type="button" data-document="5" aria-label="Research paper"><span class="spine-type">PDF</span><span class="spine-title" data-i18n="cover.6">Research paper</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine pale" type="button" data-document="6" aria-label="Product spec v4"><span class="spine-type">DOCX</span><span class="spine-title" data-i18n="cover.7">Product spec v4</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine olive" type="button" data-document="7" aria-label="Safety briefing"><span class="spine-type">MD</span><span class="spine-title" data-i18n="cover.8">Safety briefing</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine gold" type="button" data-document="8" aria-label="Invoice archive"><span class="spine-type">PDF</span><span class="spine-title" data-i18n="cover.9">Invoice archive</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+            <button class="spine ink" type="button" data-document="9" aria-label="Meeting transcript"><span class="spine-type">TXT</span><span class="spine-title" data-i18n="cover.10">Meeting transcript</span><span class="spine-emblem" aria-hidden="true">✦</span></button>
+        </div>
+        <div class="shelf-line" aria-hidden="true"></div>
+        <div class="featured" aria-live="polite">
+          <div class="featured-card"><span class="featured-top"><span data-featured-kind>PDF</span><span data-featured-index>01 / 10</span></span><span class="featured-emblem" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="45"/><path d="M60 15v90M15 60h90M28 28l64 64M92 28 28 92"/><circle cx="60" cy="60" r="10"/></svg></span><span class="featured-title" data-featured-title>Q3 operations report</span><span class="featured-bottom">RAGIFY · SOURCE</span></div>
+        </div>
+      </div>
+      <div class="feature-caption"><button class="arrow" type="button" data-prev aria-label="Previous document" data-i18n-attr="aria-label:shelf.prev">←</button><div><p class="eyebrow" data-i18n="shelf.featured">FEATURED SOURCE</p><h2 data-caption-title>Q3 operations report</h2><p data-i18n="shelf.caption">The source behind a cited answer.</p></div><button class="arrow" type="button" data-next aria-label="Next document" data-i18n-attr="aria-label:shelf.next">→</button></div>
+      <div class="hero-actions"><a class="button primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a><a class="button text" href="#how" data-story-start data-i18n="hero.how">See how it works <span aria-hidden="true">↓</span></a><button class="button text" type="button" data-present data-i18n="hero.present">Present</button></div>
+    </section>
+    <section class="editorial" aria-labelledby="editorial-title"><div class="editorial-number" aria-hidden="true">[ 01 — 02 ]</div><div><p class="eyebrow" data-i18n="shelf.fromShelf">FROM SHELF TO SENTENCE</p><h2 id="editorial-title" data-i18n="shelf.storyTitle">The answer is only as useful as the passage behind it.</h2></div><p data-i18n="shelf.storyText">Follow a question through indexing, search and the cited answer. Each step keeps the source in view.</p></section>
+    <section class="hero" id="how" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+      <div class="hero-pin">
+        <div class="story" data-story>
+          <div class="steps" role="group" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+            <div class="phase"><p data-i18n="story.phase1">Indexing your documents</p><div><button type="button" data-step="1" data-i18n-attr="aria-label:story.s1.title" aria-label="Upload"><span>1</span></button><button type="button" data-step="2" data-i18n-attr="aria-label:story.s2.title" aria-label="Split"><span>2</span></button><button type="button" data-step="3" data-i18n-attr="aria-label:story.s3.title" aria-label="Embed"><span>3</span></button><button type="button" data-step="4" data-i18n-attr="aria-label:story.s4.title" aria-label="Index"><span>4</span></button><button type="button" data-step="5" data-i18n-attr="aria-label:story.s5.title" aria-label="Link"><span>5</span></button></div></div>
+            <div class="phase"><p data-i18n="story.phase2">Answering a question</p><div><button type="button" data-step="6" data-i18n-attr="aria-label:story.s6.title" aria-label="Ask"><span>6</span></button><button type="button" data-step="7" data-i18n-attr="aria-label:story.s7.title" aria-label="Search"><span>7</span></button><button type="button" data-step="8" data-i18n-attr="aria-label:story.s8.title" aria-label="Expand"><span>8</span></button><button type="button" data-step="9" data-i18n-attr="aria-label:story.s9.title" aria-label="Rerank"><span>9</span></button><button type="button" data-step="10" data-i18n-attr="aria-label:story.s10.title" aria-label="Answer"><span>10</span></button></div></div>
+          </div>
+          <div class="captions" aria-live="polite">
+            <article data-step="0"><h2><span data-i18n="story.label">How an answer is built</span></h2><p data-i18n="story.s0.text">Follow one question from three documents to a cited answer. Scroll, or pick a step.</p></article>
+            <article data-step="1"><h2><span class="caption-n">1</span><span data-i18n="story.s1.title">Upload</span></h2><p data-i18n="story.s1.text">Add PDFs, Word files and notes. RAGIFY extracts their text; scanned pages are read with OCR.</p></article>
+            <article data-step="2"><h2><span class="caption-n">2</span><span data-i18n="story.s2.title">Split</span></h2><p data-i18n="story.s2.text">Each document is cut into passages. Every passage remembers its document, heading and page, so an answer can point back to the exact place.</p></article>
+            <article data-step="3"><h2><span class="caption-n">3</span><span data-i18n="story.s3.title">Embed</span></h2><p data-i18n="story.s3.text">An embedding model turns each passage into a vector, a list of 2,048 numbers that encodes its meaning. Passages about the same thing land close together.</p></article>
+            <article data-step="4"><h2><span class="caption-n">4</span><span data-i18n="story.s4.title">Index</span></h2><p data-i18n="story.s4.text">Vectors go into a Neo4j vector index for search by meaning. Words go into a keyword index (BM25) for exact terms.</p></article>
+            <article data-step="5"><h2><span class="caption-n">5</span><span data-i18n="story.s5.title">Link</span></h2><p data-i18n="story.s5.text">A language model reads every passage, names its entities and the relations between them, and links each fact to the passage it came from. Together they form a knowledge graph.</p></article>
+            <article data-step="6"><h2><span class="caption-n">6</span><span data-i18n="story.s6.title">Ask</span></h2><p data-i18n="story.s6.text">Your question is embedded with the same model, so it lands in the same space as the passages.</p></article>
+            <article data-step="7"><h2><span class="caption-n">7</span><span data-i18n="story.s7.title">Search</span></h2><p data-i18n="story.s7.text">Hybrid search takes the passages nearest in meaning and the passages that share the question’s keywords, then merges both rankings.</p></article>
+            <article data-step="8"><h2><span class="caption-n">8</span><span data-i18n="story.s8.title">Expand</span></h2><p data-i18n="story.s8.text">GraphRAG follows entities in the results through the graph to passages a search would miss: here, the contract clause about late shipments.</p></article>
+            <article data-step="9"><h2><span class="caption-n">9</span><span data-i18n="story.s9.title">Rerank</span></h2><p data-i18n="story.s9.text">A reranking model scores every candidate against the question. Only the best are kept: three here, eight by default.</p></article>
+            <article data-step="10"><h2><span class="caption-n">10</span><span data-i18n="story.s10.title">Answer</span></h2><p data-i18n="story.s10.text">The model writes the answer from the kept passages only and cites each one. In the workspace, every citation opens its source.</p></article>
+          </div>
+        </div>
+          <div class="present-bar">
+            <button type="button" data-present-prev data-i18n-attr="aria-label:present.prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-present-next data-i18n-attr="aria-label:present.next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button type="button" data-present-exit data-i18n-attr="aria-label:present.exit" aria-label="Exit presentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <span data-present-count></span>
+          </div>
+        <div class="hero-art" role="img" data-i18n-attr="aria-label:story.art" aria-label="A worked example: three documents are split into passages, embedded, indexed and linked into a graph; a question retrieves, expands and reranks passages, and the answer cites three of them">
+          <div id="story-stage" aria-hidden="true"></div>
+          <p class="scroll-hint" aria-hidden="true" data-i18n="hero.scroll">Scroll to see how an answer is built</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="modes" class="section modes-section">
+      <div class="modes-layout">
+        <div class="split-intro">
+          <h2 data-i18n="modes.title">Six retrieval modes</h2>
+          <p data-i18n="modes.lede">Switch mode per question to see how the retrieval strategy changes the passages found and the answer written. Research mode shows every ranking, score and timing behind the answer.</p>
+        </div>
+        <dl class="modes">
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i><i class="sig sig-graph"></i></span>GraphRAG</dt><dd data-i18n="modes.graphrag">Hybrid search, then expansion through linked entities, then reranking.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i></span><span data-i18n="modes.hybrid_rerank.name">Hybrid with reranking</span></dt><dd data-i18n="modes.hybrid_rerank">Meaning and keyword results combined, then reordered by a reranking model.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i></span><span data-i18n="modes.hybrid.name">Hybrid</span></dt><dd data-i18n="modes.hybrid">Meaning and keyword rankings merged with reciprocal rank fusion.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i></span><span data-i18n="modes.dense.name">Dense</span></dt><dd data-i18n="modes.dense">Passages closest in meaning to the question.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-keywords"></i></span><span data-i18n="modes.sparse.name">Sparse</span></dt><dd data-i18n="modes.sparse">Passages that share the question's terms (BM25).</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-none"></i></span><span data-i18n="modes.llm.name">LLM only</span></dt><dd data-i18n="modes.llm">The model answers without your documents. A baseline for comparison.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+    <section class="closing" aria-labelledby="closing-title"><p class="eyebrow" data-i18n="shelf.yourCollection">YOUR COLLECTION AWAITS</p><h2 id="closing-title" data-i18n="cta.title">Start with your own documents.</h2><a class="button primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a></section>
+  </main>
+  <footer class="site-footer"><span>RAGIFY</span><span data-i18n="footer.program">Executive Master in Data Engineering, EHTP, 2025–2026</span><a href="#top" data-i18n="shelf.backTop">Back to top ↑</a></footer>
+</body>
+</html>

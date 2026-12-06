@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Zoom: before and Director's Cut</title>
+  <style>
+    :root { --ink: #111a36; --slate: #4e5a72; --rule: #dce2ec; --paper: #f5f7fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+    body { margin: 0; padding: 40px clamp(16px, 4vw, 56px) 80px; }
+    h1 { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -0.03em; margin: 0 0 8px; }
+    p.lede { color: var(--slate); margin: 0 0 22px; max-width: 75ch; line-height: 1.55; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .links a { color: #fff; background: #1d2f55; padding: 10px 16px; border-radius: 9px; text-decoration: none; font-weight: 650; }
+    .links a.alt { background: #fff; color: var(--ink); border: 1px solid var(--rule); }
+    a:focus-visible { outline: 3px solid #2f5bea; outline-offset: 3px; }
+    h2 { font-size: 20px; margin: 34px 0 10px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    figure { margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 10px 14px; font-weight: 650; display: flex; justify-content: space-between; gap: 10px; }
+    figcaption span { color: var(--slate); font-weight: 500; }
+    @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Infinity Zoom, before and Director’s Cut</h1>
+  <p class="lede">The same stage of each version at 1440 × 900. The server forbids framing, so these are captures; open both live pages in two windows to compare the motion.</p>
+  <div class="links"><a href="./infinity-zoom/">Open Infinity Zoom (before)</a><a href="./infinity-zoom-directors-cut/">Open Infinity Zoom: Director’s Cut</a><a class="alt" href="./">Back to the gallery</a></div>
+  <main id="pairs"></main>
+  <script type="module">
+    const stages = [['hero', 'First screen'], ['s1', 'Step 1, upload and read'], ['s2', 'Step 2, split into passages'],
+      ['s5', 'Step 5, link facts into a graph'], ['s8', 'Step 8, follow the graph'], ['s10', 'Step 10, the cited answer']];
+    const main = document.getElementById('pairs');
+    for (const [id, title] of stages) {
+      const h2 = Object.assign(document.createElement('h2'), { textContent: title });
+      const pair = Object.assign(document.createElement('div'), { className: 'pair' });
+      pair.innerHTML = `<figure><img loading="lazy" alt="Before: ${title}" src="./shots/compare/infinity-zoom-${id}.jpg"><figcaption>Before<span>Infinity Zoom</span></figcaption></figure>`
+        + `<figure><img loading="lazy" alt="Director’s Cut: ${title}" src="./shots/compare/infinity-zoom-directors-cut-${id}.jpg"><figcaption>After<span>Director’s Cut</span></figcaption></figure>`;
+      main.append(h2, pair);
+    }
+  </script>
+</body>
+</html>

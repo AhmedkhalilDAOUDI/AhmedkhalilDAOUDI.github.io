@@ -1,0 +1,4 @@
+method,answerable_n,unsupported_n,expected_page_at_8,expected_page_cited,citation_mismatches,answerable_refusals,unsupported_correct_refusals
+Keyword (BM25),24,8,24,14,2,8,8
+Dense (local embeddings),24,8,12,8,2,14,8
+Hybrid (RRF),24,8,23,12,3,9,8

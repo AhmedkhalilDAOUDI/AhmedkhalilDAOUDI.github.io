@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1656c8">
+  <meta name="description" content="RAGIFY answers questions about your documents and shows the passages each answer is based on." data-i18n-attr="content:meta.description">
+  <title>RAGIFY</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./variant.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="sky.skip">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="RAGIFY home" data-i18n-attr="aria-label:nav.home">
+        <svg class="brand-mark" data-logo viewBox="0 0 24 24" aria-hidden="true"></svg>
+        RAGIFY
+      </a>
+      <nav aria-label="Main navigation" class="nav" data-i18n-attr="aria-label:nav.main">
+        <a class="nav-link" href="#how" data-story-start data-i18n="nav.how">How it works</a>
+        <a class="nav-link" href="#modes" data-i18n="nav.modes">Retrieval modes</a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang" data-lang-switch>
+          <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button>
+        </div>
+        <a class="button button-header" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The sky: a torn hole shows the source passage behind an answer. -->
+    <section class="sky" id="top" aria-labelledby="hero-title" data-sky>
+      <div class="sky-clouds" aria-hidden="true">
+        <svg class="cloud" data-depth="0.35" style="--x:-4%;--y:14%;--w:34vw;--drift:46s" viewBox="0 0 400 140"><use href="#cloud-a"/></svg>
+        <svg class="cloud" data-depth="0.6" style="--x:62%;--y:4%;--w:30vw;--drift:58s" viewBox="0 0 400 140"><use href="#cloud-b"/></svg>
+        <svg class="cloud" data-depth="0.9" style="--x:74%;--y:58%;--w:38vw;--drift:40s" viewBox="0 0 400 140"><use href="#cloud-a"/></svg>
+        <svg class="cloud" data-depth="0.5" style="--x:-8%;--y:64%;--w:40vw;--drift:52s" viewBox="0 0 400 140"><use href="#cloud-b"/></svg>
+        <svg class="cloud cloud-far" data-depth="0.2" style="--x:30%;--y:-6%;--w:22vw;--drift:70s" viewBox="0 0 400 140"><use href="#cloud-b"/></svg>
+      </div>
+
+      <div class="collage" aria-hidden="true">
+        <!-- Main tear: the cited passage, behind the sky. -->
+        <div class="tear tear-main" data-tear data-seed="7" data-rx="0.41" data-ry="0.4">
+          <svg class="tear-rim" viewBox="0 0 1 1" preserveAspectRatio="none">
+            <path class="rim-paper" data-rim/>
+            <path class="rim-fibre" data-fibre/>
+          </svg>
+          <div class="tear-hole" data-hole>
+            <div class="source" data-parallax="10">
+              <p class="source-head"><span class="kind">DOCX</span><span data-i18n="sky.doc">Supplier contract.docx</span></p>
+              <p class="passage" data-i18n="sky.c4">Nortrans supplies pallets to the Porto warehouse every Monday morning.</p>
+              <p class="passage" data-i18n="sky.c5">In September, Nortrans missed two shipments because of a strike.</p>
+              <p class="passage passage-cited"><mark data-cited><span data-i18n="sky.c6">Clause 7: late shipments get a 5-day grace period before penalties apply.</span></mark> <span class="chip">3</span></p>
+            </div>
+            <svg class="hole-shade" viewBox="0 0 1 1" preserveAspectRatio="none"><path data-shade/></svg>
+          </div>
+        </div>
+
+        <!-- Small tear: the knowledge graph the passage belongs to. -->
+        <div class="tear tear-graph" data-tear data-seed="23" data-rx="0.4" data-ry="0.39">
+          <svg class="tear-rim" viewBox="0 0 1 1" preserveAspectRatio="none">
+            <path class="rim-paper" data-rim/>
+            <path class="rim-fibre" data-fibre/>
+          </svg>
+          <div class="tear-hole night" data-hole>
+            <svg class="mini-graph" viewBox="-30 -26 300 222" data-parallax="16">
+              <g class="edges">
+                <line x1="62" y1="62" x2="150" y2="48"/><line x1="62" y1="62" x2="120" y2="122"/><line x1="120" y1="122" x2="190" y2="108"/>
+              </g>
+              <text class="rel" x="104" y="44" text-anchor="middle" data-i18n="sky.rel1">supplies</text>
+              <text class="rel" x="152" y="132" data-i18n="sky.rel2">covers</text>
+              <circle class="n-org" cx="62" cy="62" r="9"/><circle class="n-org" cx="120" cy="122" r="11"/>
+              <circle class="n-place" cx="150" cy="48" r="7"/><circle class="n-concept" cx="190" cy="108" r="8"/>
+              <text x="40" y="86" data-i18n="sky.e1">Porto warehouse</text>
+              <text x="84" y="150" data-i18n="sky.e2">Nortrans</text>
+              <text x="152" y="70" text-anchor="middle" data-i18n="sky.e3">Lisbon</text>
+              <text x="176" y="94" data-i18n="sky.e4">Clause 7</text>
+            </svg>
+            <svg class="hole-shade" viewBox="0 0 1 1" preserveAspectRatio="none"><path data-shade/></svg>
+          </div>
+        </div>
+
+        <!-- The answer, pasted on the sky like a cut-out strip. -->
+        <figure class="answer-strip" data-parallax="-6">
+          <figcaption data-i18n="sky.q">Why were Lisbon deliveries delayed in September?</figcaption>
+          <p><span data-i18n="sky.a1">Lisbon deliveries slipped 9 days after the Porto warehouse switched to RouteOne</span><span class="chip">1</span><span data-i18n="sky.a2">, and Nortrans missed two shipments in September</span><span class="chip">2</span><span data-i18n="sky.a3">. Clause 7 gives Nortrans a 5-day grace period before penalties apply</span><span class="chip chip-live" data-cite>3</span>.</p>
+          <i class="tape tape-l"></i><i class="tape tape-r"></i>
+        </figure>
+
+        <svg class="thread" data-thread><path/><circle r="4"/></svg>
+      </div>
+
+      <svg class="torn-edge" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" data-edge="bottom" data-seed="41"><path class="edge-rim"/><path class="edge-paper"/></svg>
+    </section>
+
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="intro-inner">
+        <h1 id="hero-title"><span data-i18n="hero.title">Ask your documents. Check every answer against its source.</span> <span class="cite-chip" aria-hidden="true">[1]</span></h1>
+        <p class="lede" data-i18n="hero.lede">RAGIFY indexes your PDFs, Word files and notes, answers questions about them, and links each sentence of the answer to the passage it came from.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a>
+          <a class="button button-quiet" href="#how" data-story-start data-i18n="hero.how">See how it works</a>
+          <button class="button button-quiet" type="button" data-present data-i18n="hero.present">Present</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" id="how" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+      <div class="hero-pin">
+        <div class="story" data-story>
+          <div class="steps" role="group" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+            <div class="phase"><p data-i18n="story.phase1">Indexing your documents</p><div><button type="button" data-step="1" data-i18n-attr="aria-label:story.s1.title" aria-label="Upload"><span>1</span></button><button type="button" data-step="2" data-i18n-attr="aria-label:story.s2.title" aria-label="Split"><span>2</span></button><button type="button" data-step="3" data-i18n-attr="aria-label:story.s3.title" aria-label="Embed"><span>3</span></button><button type="button" data-step="4" data-i18n-attr="aria-label:story.s4.title" aria-label="Index"><span>4</span></button><button type="button" data-step="5" data-i18n-attr="aria-label:story.s5.title" aria-label="Link"><span>5</span></button></div></div>
+            <div class="phase"><p data-i18n="story.phase2">Answering a question</p><div><button type="button" data-step="6" data-i18n-attr="aria-label:story.s6.title" aria-label="Ask"><span>6</span></button><button type="button" data-step="7" data-i18n-attr="aria-label:story.s7.title" aria-label="Search"><span>7</span></button><button type="button" data-step="8" data-i18n-attr="aria-label:story.s8.title" aria-label="Expand"><span>8</span></button><button type="button" data-step="9" data-i18n-attr="aria-label:story.s9.title" aria-label="Rerank"><span>9</span></button><button type="button" data-step="10" data-i18n-attr="aria-label:story.s10.title" aria-label="Answer"><span>10</span></button></div></div>
+          </div>
+          <div class="captions" aria-live="polite">
+            <article data-step="0"><h2><span data-i18n="story.label">How an answer is built</span></h2><p data-i18n="story.s0.text">Follow one question from three documents to a cited answer. Scroll, or pick a step.</p></article>
+            <article data-step="1"><h2><span class="caption-n">1</span><span data-i18n="story.s1.title">Upload</span></h2><p data-i18n="story.s1.text">Add PDFs, Word files and notes. RAGIFY extracts their text; scanned pages are read with OCR.</p></article>
+            <article data-step="2"><h2><span class="caption-n">2</span><span data-i18n="story.s2.title">Split</span></h2><p data-i18n="story.s2.text">Each document is cut into passages. Every passage remembers its document, heading and page, so an answer can point back to the exact place.</p></article>
+            <article data-step="3"><h2><span class="caption-n">3</span><span data-i18n="story.s3.title">Embed</span></h2><p data-i18n="story.s3.text">An embedding model turns each passage into a vector, a list of 2,048 numbers that encodes its meaning. Passages about the same thing land close together.</p></article>
+            <article data-step="4"><h2><span class="caption-n">4</span><span data-i18n="story.s4.title">Index</span></h2><p data-i18n="story.s4.text">Vectors go into a Neo4j vector index for search by meaning. Words go into a keyword index (BM25) for exact terms.</p></article>
+            <article data-step="5"><h2><span class="caption-n">5</span><span data-i18n="story.s5.title">Link</span></h2><p data-i18n="story.s5.text">A language model reads every passage, names its entities and the relations between them, and links each fact to the passage it came from. Together they form a knowledge graph.</p></article>
+            <article data-step="6"><h2><span class="caption-n">6</span><span data-i18n="story.s6.title">Ask</span></h2><p data-i18n="story.s6.text">Your question is embedded with the same model, so it lands in the same space as the passages.</p></article>
+            <article data-step="7"><h2><span class="caption-n">7</span><span data-i18n="story.s7.title">Search</span></h2><p data-i18n="story.s7.text">Hybrid search takes the passages nearest in meaning and the passages that share the question’s keywords, then merges both rankings.</p></article>
+            <article data-step="8"><h2><span class="caption-n">8</span><span data-i18n="story.s8.title">Expand</span></h2><p data-i18n="story.s8.text">GraphRAG follows entities in the results through the graph to passages a search would miss: here, the contract clause about late shipments.</p></article>
+            <article data-step="9"><h2><span class="caption-n">9</span><span data-i18n="story.s9.title">Rerank</span></h2><p data-i18n="story.s9.text">A reranking model scores every candidate against the question. Only the best are kept: three here, eight by default.</p></article>
+            <article data-step="10"><h2><span class="caption-n">10</span><span data-i18n="story.s10.title">Answer</span></h2><p data-i18n="story.s10.text">The model writes the answer from the kept passages only and cites each one. In the workspace, every citation opens its source.</p></article>
+          </div>
+        </div>
+          <div class="present-bar">
+            <button type="button" data-present-prev data-i18n-attr="aria-label:present.prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-present-next data-i18n-attr="aria-label:present.next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button type="button" data-present-exit data-i18n-attr="aria-label:present.exit" aria-label="Exit presentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <span data-present-count></span>
+          </div>
+        <div class="hero-art">
+          <!-- The worked example on a torn patch of sky: paper strips, tears and a yellow thread (drawn by variant.mjs). -->
+          <div class="tale" id="story-stage" role="img" data-i18n-attr="aria-label:story.art" aria-label="A worked example: three documents are split into passages, embedded, indexed and linked into a graph; a question retrieves, expands and reranks passages, and the answer cites three of them">
+            <div class="tale-bg" aria-hidden="true">
+              <svg class="tale-rim" viewBox="0 0 1 1" preserveAspectRatio="none" data-torn-rect data-seed="5" data-jag="0.007"><path/></svg>
+              <svg class="tale-sky" viewBox="0 0 1 1" preserveAspectRatio="none" data-torn-rect data-seed="6" data-jag="0.005"><path/></svg>
+              <svg class="cloud" style="--x:2%;--y:70%;--w:44%;--drift:60s" viewBox="0 0 400 140"><use href="#cloud-b"/></svg>
+              <svg class="cloud" style="--x:58%;--y:4%;--w:38%;--drift:48s" viewBox="0 0 400 140"><use href="#cloud-a"/></svg>
+            </div>
+            <div class="tale-world" aria-hidden="true"></div>
+          </div>
+          <p class="scroll-hint" aria-hidden="true" data-i18n="hero.scroll">Scroll to see how an answer is built</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes" class="modes-section" aria-labelledby="modes-title">
+      <div class="container modes-grid">
+        <figure class="statue" aria-hidden="true">
+          <svg class="statue-sky" viewBox="0 0 1 1" preserveAspectRatio="none" data-torn-rect data-seed="11" data-jag="0.012"><path/></svg>
+          <svg class="cloud statue-cloud" viewBox="0 0 400 140"><use href="#cloud-a"/></svg>
+          <svg class="bust" viewBox="0 0 300 420">
+            <defs>
+              <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbf9f4"/><stop offset=".55" stop-color="#e6e1d6"/><stop offset="1" stop-color="#bdb6a8"/>
+              </linearGradient>
+              <linearGradient id="marble-dark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#d9d3c6"/><stop offset="1" stop-color="#b1aa9b"/>
+              </linearGradient>
+            </defs>
+            <rect class="plinth" x="70" y="380" width="180" height="40" rx="3"/>
+            <rect class="plinth-top" x="58" y="370" width="204" height="14" rx="2"/>
+            <path class="body" d="M126 300C124 284 118 270 108 258C88 238 78 212 80 182C82 124 120 86 170 88C212 90 236 118 238 152C239 164 238 172 242 180L253 202C256 208 256 212 250 214L245 222C247 228 247 232 243 236C245 240 244 244 240 248C237 254 236 258 238 264C240 273 233 281 221 283C210 285 202 289 199 300C197 314 199 326 204 334C244 344 272 352 284 372L36 372C50 350 92 336 126 326Z"/>
+            <g class="hair">
+              <circle cx="104" cy="150" r="22"/><circle cx="96" cy="190" r="20"/><circle cx="110" cy="228" r="18"/>
+              <circle cx="126" cy="116" r="22"/><circle cx="160" cy="100" r="22"/><circle cx="196" cy="104" r="20"/>
+              <circle cx="222" cy="126" r="16"/><circle cx="132" cy="160" r="16"/><circle cx="118" cy="196" r="15"/>
+            </g>
+            <path class="detail" d="M142 182c-8 2-12 10-10 18s10 12 16 8M214 168c6-3 14-3 20 1M216 182c5 2 10 2 14 0M228 236c-4 2-8 2-11 0"/>
+            <path class="vein" d="M96 360c40-14 70-6 110-22M150 300c10 20 30 30 52 34"/>
+          </svg>
+          <i class="tape tape-statue"></i>
+        </figure>
+
+        <div class="modes-copy">
+          <h2 id="modes-title" data-i18n="modes.title">Six retrieval modes</h2>
+          <p class="modes-lede" data-i18n="modes.lede">Switch mode per question to see how the retrieval strategy changes the passages found and the answer written. Research mode shows every ranking, score and timing behind the answer.</p>
+          <div class="panel">
+            <div class="panel-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <dl class="modes">
+              <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i><i class="sig sig-graph"></i></span>GraphRAG</dt><dd data-i18n="modes.graphrag">Hybrid search, then expansion through linked entities, then reranking.</dd></div>
+              <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i></span><span data-i18n="modes.hybrid_rerank.name">Hybrid with reranking</span></dt><dd data-i18n="modes.hybrid_rerank">Meaning and keyword results combined, then reordered by a reranking model.</dd></div>
+              <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i></span><span data-i18n="modes.hybrid.name">Hybrid</span></dt><dd data-i18n="modes.hybrid">Meaning and keyword rankings merged with reciprocal rank fusion.</dd></div>
+              <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i></span><span data-i18n="modes.dense.name">Dense</span></dt><dd data-i18n="modes.dense">Passages closest in meaning to the question.</dd></div>
+              <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-keywords"></i></span><span data-i18n="modes.sparse.name">Sparse</span></dt><dd data-i18n="modes.sparse">Passages that share the question’s terms (BM25).</dd></div>
+              <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-none"></i></span><span data-i18n="modes.llm.name">LLM only</span></dt><dd data-i18n="modes.llm">The model answers without your documents. A baseline for comparison.</dd></div>
+            </dl>
+            <p class="signal-key"><span><i class="sig sig-meaning"></i><span data-i18n="signal.meaning">Search by meaning</span></span><span><i class="sig sig-keywords"></i><span data-i18n="signal.keywords">Keyword search</span></span><span><i class="sig sig-graph"></i><span data-i18n="signal.graph">Knowledge graph</span></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="end-cta" aria-labelledby="cta-title">
+      <svg class="torn-edge torn-top" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" data-edge="top" data-seed="77"><path class="edge-rim"/><path class="edge-paper"/></svg>
+      <div class="sky-clouds" aria-hidden="true">
+        <svg class="cloud" style="--x:-6%;--y:18%;--w:30vw;--drift:50s" viewBox="0 0 400 140"><use href="#cloud-b"/></svg>
+        <svg class="cloud" style="--x:70%;--y:40%;--w:34vw;--drift:44s" viewBox="0 0 400 140"><use href="#cloud-a"/></svg>
+      </div>
+      <div class="container cta-inner">
+        <h2 id="cta-title" data-i18n="cta.title">Start with your own documents.</h2>
+        <a class="button button-sky" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a>
+      </div>
+      <svg class="torn-edge" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" data-edge="bottom" data-seed="91"><path class="edge-rim"/><path class="edge-paper"/></svg>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bar">
+      <span class="foot-brand"><svg class="brand-mark" data-logo viewBox="0 0 24 24" aria-hidden="true"></svg>RAGIFY</span>
+      <span data-i18n="footer.program">Executive Master in Data Engineering, EHTP, 2025–2026</span>
+    </div>
+  </footer>
+
+  <!-- Shared cloud shapes: overlapping puffs with a shaded underside, fluffed by a turbulence filter. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="statue-sky-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1450c2"/><stop offset=".6" stop-color="#2f7fe6"/><stop offset="1" stop-color="#8ec5fb"/></linearGradient>
+      <radialGradient id="puff" cx=".45" cy=".35" r=".7">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f6f9ff"/><stop offset="1" stop-color="#d5e5fb"/>
+      </radialGradient>
+      <filter id="fluff" x="-10%" y="-20%" width="120%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="1.6"/>
+      </filter>
+      <g id="cloud-a" filter="url(#fluff)" fill="url(#puff)">
+        <ellipse cx="200" cy="100" rx="170" ry="30"/><circle cx="120" cy="82" r="44"/><circle cx="185" cy="62" r="56"/>
+        <circle cx="255" cy="74" r="46"/><circle cx="310" cy="92" r="30"/><circle cx="78" cy="98" r="26"/>
+      </g>
+      <g id="cloud-b" filter="url(#fluff)" fill="url(#puff)">
+        <ellipse cx="200" cy="104" rx="150" ry="24"/><circle cx="140" cy="86" r="34"/><circle cx="200" cy="72" r="44"/>
+        <circle cx="262" cy="88" r="32"/>
+      </g>
+    </defs>
+  </svg>
+</body>
+</html>

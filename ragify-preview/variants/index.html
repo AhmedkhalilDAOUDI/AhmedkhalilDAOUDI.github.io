@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAGIFY landing variants</title>
+  <style>
+    :root { --ink: #111a36; --slate: #4e5a72; --rule: #dce2ec; --paper: #f5f7fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+    body { margin: 0; padding: 48px clamp(16px, 4vw, 56px) 80px; }
+    h1 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.03em; margin: 0 0 8px; }
+    p.lede { color: var(--slate); margin: 0 0 40px; max-width: 70ch; line-height: 1.55; }
+    h2.group { font-size: 26px; margin: 56px 0 4px; letter-spacing: -0.02em; }
+    p.note { color: var(--slate); margin: 0 0 8px; }
+    h3 { font-size: 19px; margin: 32px 0 12px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    a.card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 40px -20px rgba(17,26,54,.4); }
+    a.card:focus-visible { outline: 3px solid #2f5bea; outline-offset: 3px; }
+    .frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper); }
+    .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .meta { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font-weight: 650; }
+    .meta span { color: var(--slate); font-weight: 500; font-size: 14px; }
+    .missing { padding: 40px 16px; color: var(--slate); }
+  </style>
+</head>
+<body>
+  <h1>Landing page variants</h1>
+  <p class="lede">Each card shows the first screen; click it to open the full page, then scroll to How it works or press Present. Every variant has its own How it works and Present animation built on the same ten steps and worked example. Screenshots, not live frames: the app refuses to be framed.</p>
+  <main id="gallery"></main>
+  <script type="module">
+    const templates = [
+      ['book-library', 'Book Library'], ['facet-glass', 'Facet Glass'], ['vasari-shelf', 'Vasari Shelf'],
+      ['sky-tear', 'Sky Tear'], ['vhs-archive', 'VHS Archive'], ['coastal-cards', 'Coastal Cards'],
+    ];
+    const directions = [
+      ['paper-cupboard', 'Paper Cupboard'], ['scanner-comparison', 'Scanner Comparison'], ['sun-timeline', 'Sun Timeline'],
+      ['lens-grid', 'Lens Grid'], ['paper-craft', 'Paper Craft'], ['box-set', 'Box Set'], ['infinity-zoom', 'Infinity Zoom'],
+      ['neural-pathway', 'Neural Pathway'], ['intelligence-layer', 'Intelligence Layer'], ['experiments-gallery', 'Experiments Gallery'],
+      ['ai-workflow', 'AI Workflow'], ['forge-gate', 'Forge Gate'], ['transform-data', 'Transform Data'],
+      ['halftone-faq', 'Halftone FAQ'], ['data-signal', 'Data Signal'],
+    ];
+    const gallery = document.getElementById('gallery');
+    const card = (folder, name, label) => {
+      const a = Object.assign(document.createElement('a'), { className: 'card', href: `./${folder}/` });
+      a.innerHTML = `<div class="frame"><img loading="lazy" alt="" src="./shots/${folder}.jpg"></div><div class="meta">${name}<span>${label}</span></div>`;
+      return a;
+    };
+    const group = (title, note) => gallery.append(Object.assign(document.createElement('h2'), { className: 'group', textContent: title }),
+      Object.assign(document.createElement('p'), { className: 'note', textContent: note }));
+    group('Director’s cuts', 'Two variants reworked with the full written explanation, each beside the version it started from. The site’s home page is Book Library: Director’s Cut.');
+    const blRow = Object.assign(document.createElement('div'), { className: 'row' });
+    blRow.append(card('book-library-a', 'Book Library', 'Before'), card('book-library-directors-cut', 'Book Library: Director’s Cut', 'After'));
+    const dcRow = Object.assign(document.createElement('div'), { className: 'row' });
+    dcRow.append(card('infinity-zoom', 'Infinity Zoom', 'Before'), card('infinity-zoom-directors-cut', 'Infinity Zoom: Director’s Cut', 'After'));
+    const cmp = Object.assign(document.createElement('p'), { className: 'note' });
+    cmp.innerHTML = '<a href="./compare-infinity-zoom.html">Compare both Infinity Zoom versions, stage by stage</a> · <a href="/RAGIFY/">Open the home page</a>';
+    gallery.append(blRow, dcRow, cmp);
+    group('Reference templates, two takes each', 'Six templates, each built twice with a different motion language.');
+    for (const [slug, name] of templates) {
+      const h3 = Object.assign(document.createElement('h3'), { textContent: name });
+      const row = Object.assign(document.createElement('div'), { className: 'row' });
+      row.append(card(`${slug}-a`, name, 'Take A'), card(`${slug}-b`, name, 'Take B'));
+      gallery.append(h3, row);
+    }
+    group('New directions', 'Fifteen RAGIFY adaptations of public catalogue references, one take each.');
+    const row = Object.assign(document.createElement('div'), { className: 'row' });
+    for (const [slug, name] of directions) {
+      row.append(card(slug, name, 'One take'));
+    }
+    gallery.append(row);
+  </script>
+</body>
+</html>

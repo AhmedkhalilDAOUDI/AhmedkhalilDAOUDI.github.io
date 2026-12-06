@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" data-i18n-attr="content:meta.description" content="RAGIFY answers questions about your documents and shows the passages each answer is based on.">
+  <title>RAGIFY</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./variant.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="RAGIFY home" data-i18n-attr="aria-label:nav.home">
+        <svg class="brand-mark" data-logo viewBox="0 0 24 24" aria-hidden="true"></svg>
+        RAGIFY
+      </a>
+      <nav aria-label="Main navigation" class="nav" data-i18n-attr="aria-label:nav.main">
+        <a href="#how" data-story-start data-i18n="nav.how">How it works</a>
+        <a href="#walkthrough" data-i18n="dc.walkTitle">The walkthrough, written out</a>
+        <a href="#modes" data-i18n="nav.modes">Retrieval modes</a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang" data-lang-switch>
+          <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="landing">
+    <section class="shelf" id="top" aria-labelledby="hero-title">
+      <div class="shelf-covers" aria-hidden="true" data-shelf>
+        <div class="cover c-coral art-bars" style="--x:5%;--y:9%;--r:-8deg;--d:1.0;--i:1"><span class="cover-kind">PDF</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.1">Q3 operations report</span></div>
+        <div class="cover c-night art-lines" style="--x:19%;--y:-6%;--r:6deg;--d:0.6;--i:2"><span class="cover-kind">DOCX</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.2">Supplier contract</span></div>
+        <div class="cover c-marker art-dots" style="--x:2%;--y:44%;--r:5deg;--d:0.8;--i:3"><span class="cover-kind">MD</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.3">Team handbook</span></div>
+        <div class="cover c-violet art-rings" style="--x:13%;--y:70%;--r:-6deg;--d:1.1;--i:4"><span class="cover-kind">PDF</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.4">Board minutes, March</span></div>
+        <div class="cover c-teal art-wave" style="--x:31%;--y:82%;--r:4deg;--d:0.7;--i:5"><span class="cover-kind">TXT</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.5">Field notes</span></div>
+        <div class="cover c-blue art-grid" style="--x:72%;--y:-4%;--r:-5deg;--d:0.7;--i:6"><span class="cover-kind">PDF</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.6">Research paper</span></div>
+        <div class="cover c-paper art-quote" style="--x:86%;--y:12%;--r:8deg;--d:1.0;--i:7"><span class="cover-kind">DOCX</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.7">Product spec v4</span></div>
+        <div class="cover c-green art-rings" style="--x:89%;--y:46%;--r:-4deg;--d:0.8;--i:8"><span class="cover-kind">MD</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.8">Safety briefing</span></div>
+        <div class="cover c-amber art-grid" style="--x:76%;--y:70%;--r:7deg;--d:1.1;--i:9"><span class="cover-kind">PDF</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.9">Invoice archive</span></div>
+        <div class="cover c-ink art-lines" style="--x:55%;--y:84%;--r:-3deg;--d:0.6;--i:10"><span class="cover-kind">TXT</span><i class="cover-art"></i><span class="cover-title" data-i18n="cover.10">Meeting transcript</span></div>
+      </div>
+      <div class="shelf-copy">
+        <h1 id="hero-title"><span data-i18n="hero.title">Ask your documents. Check every answer against its source.</span> <span class="cite-chip" aria-hidden="true">[1]</span></h1>
+        <p class="lede" data-i18n="hero.lede">RAGIFY indexes your PDFs, Word files and notes, answers questions about them, and links each sentence of the answer to the passage it came from.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a>
+          <a class="button button-quiet" href="#how" data-story-start data-i18n="hero.how">See how it works</a>
+          <button class="button button-quiet" type="button" data-present data-i18n="hero.present">Present</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" id="how" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+      <div class="hero-pin">
+        <div class="story" data-story>
+          <div class="steps" role="group" aria-label="How an answer is built" data-i18n-attr="aria-label:story.label">
+            <div class="phase"><p data-i18n="story.phase1">Indexing your documents</p><div><button type="button" data-step="1" data-i18n-attr="aria-label:story.s1.title" aria-label="Upload"><span>1</span></button><button type="button" data-step="2" data-i18n-attr="aria-label:story.s2.title" aria-label="Split"><span>2</span></button><button type="button" data-step="3" data-i18n-attr="aria-label:story.s3.title" aria-label="Embed"><span>3</span></button><button type="button" data-step="4" data-i18n-attr="aria-label:story.s4.title" aria-label="Index"><span>4</span></button><button type="button" data-step="5" data-i18n-attr="aria-label:story.s5.title" aria-label="Link"><span>5</span></button></div></div>
+            <div class="phase"><p data-i18n="story.phase2">Answering a question</p><div><button type="button" data-step="6" data-i18n-attr="aria-label:story.s6.title" aria-label="Ask"><span>6</span></button><button type="button" data-step="7" data-i18n-attr="aria-label:story.s7.title" aria-label="Search"><span>7</span></button><button type="button" data-step="8" data-i18n-attr="aria-label:story.s8.title" aria-label="Expand"><span>8</span></button><button type="button" data-step="9" data-i18n-attr="aria-label:story.s9.title" aria-label="Rerank"><span>9</span></button><button type="button" data-step="10" data-i18n-attr="aria-label:story.s10.title" aria-label="Answer"><span>10</span></button></div></div>
+          </div>
+          <div class="captions" aria-live="polite">
+            <article data-step="0"></article><article data-step="1"></article><article data-step="2"></article><article data-step="3"></article>
+            <article data-step="4"></article><article data-step="5"></article><article data-step="6"></article><article data-step="7"></article>
+            <article data-step="8"></article><article data-step="9"></article><article data-step="10"></article>
+          </div>
+          <button type="button" class="deeper-toggle" data-deeper aria-pressed="false"><span data-deeper-label>Go deeper</span><kbd>N</kbd></button>
+        </div>
+          <div class="present-bar">
+            <button type="button" data-present-prev data-i18n-attr="aria-label:present.prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-present-next data-i18n-attr="aria-label:present.next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button type="button" data-present-exit data-i18n-attr="aria-label:present.exit" aria-label="Exit presentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <span data-present-count></span>
+            <div class="lang-switch present-lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang" data-present-lang><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div>
+          </div>
+        <div class="hero-art" role="img" data-i18n-attr="aria-label:story.art" aria-label="A worked example: three documents are split into passages, embedded, indexed and linked into a graph; a question retrieves, expands and reranks passages, and the answer cites three of them">
+          <div id="story-stage" class="bl-stage" aria-hidden="true"></div>
+          <p class="scroll-hint" aria-hidden="true" data-i18n="hero.scroll">Scroll to see how an answer is built</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="walkthrough" id="walkthrough" aria-labelledby="walk-title">
+      <div class="walk-head"><h2 id="walk-title" data-i18n="dc.walkTitle">The walkthrough, written out</h2><p data-i18n="dc.walkLede"></p></div>
+      <ol class="walk-list" data-walk></ol>
+    </section>
+
+    <section id="modes" class="section section-tinted">
+      <div class="container split">
+        <div class="split-intro">
+          <h2 data-i18n="modes.title">Six retrieval modes</h2>
+          <p data-i18n="modes.lede">Switch mode per question to see how the retrieval strategy changes the passages found and the answer written. Research mode shows every ranking, score and timing behind the answer.</p>
+          <p class="signal-key"><span><i class="sig sig-meaning"></i><span data-i18n="signal.meaning">Search by meaning</span></span><span><i class="sig sig-keywords"></i><span data-i18n="signal.keywords">Keyword search</span></span><span><i class="sig sig-graph"></i><span data-i18n="signal.graph">Knowledge graph</span></span></p>
+        </div>
+        <dl class="modes">
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i><i class="sig sig-graph"></i></span>GraphRAG</dt><dd data-i18n="modes.graphrag">Hybrid search, then expansion through linked entities, then reranking.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i></span><span data-i18n="modes.hybrid_rerank.name">Hybrid with reranking</span></dt><dd data-i18n="modes.hybrid_rerank">Meaning and keyword results combined, then reordered by a reranking model.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i><i class="sig sig-keywords"></i></span><span data-i18n="modes.hybrid.name">Hybrid</span></dt><dd data-i18n="modes.hybrid">Meaning and keyword rankings merged with reciprocal rank fusion.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-meaning"></i></span><span data-i18n="modes.dense.name">Dense</span></dt><dd data-i18n="modes.dense">Passages closest in meaning to the question.</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-keywords"></i></span><span data-i18n="modes.sparse.name">Sparse</span></dt><dd data-i18n="modes.sparse">Passages that share the question's terms (BM25).</dd></div>
+          <div><dt><span class="sigs" aria-hidden="true"><i class="sig sig-none"></i></span><span data-i18n="modes.llm.name">LLM only</span></dt><dd data-i18n="modes.llm">The model answers without your documents. A baseline for comparison.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section end-cta">
+      <div class="container">
+        <h2 data-i18n="cta.title">Start with your own documents.</h2>
+        <a class="button button-primary" href="/RAGIFY/#workspace" data-i18n="hero.open">Open workspace</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bar">
+      <span>RAGIFY</span>
+      <span data-i18n="footer.program">Executive Master in Data Engineering, EHTP, 2025–2026</span>
+    </div>
+  </footer>
+</body>
+</html>
